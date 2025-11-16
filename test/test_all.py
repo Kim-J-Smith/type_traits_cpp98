@@ -4,7 +4,7 @@ import glob
 import shutil
 
 # CMake -G 
-cmake__g = 'Ninja' # or can be 'Visual Studio 17 2022', 'Unix Makefiles', 'MinGW Makefiles'
+cmake__g = '' # can be 'Visual Studio 17 2022', 'Unix Makefiles', 'MinGW Makefiles', 'Ninja'
 
 # file path
 current_file_path = os.path.abspath(__file__)
@@ -20,9 +20,16 @@ if __name__ == "__main__":
         os.mkdir(target_dir)
 
     for index, path in enumerate(sub_test_list):
+
         print(f"[{index+1}/{len(sub_test_list)}]")
+
+        cmake_cmd_list = []
+        if cmake__g != '':
+            cmake_cmd_list = ["cmake", "-B", "build", "-G", cmake__g]
+        else:
+            cmake_cmd_list = ["cmake", "-B", "build"]
         build_result = subprocess.run(
-            ["cmake", "-B", "build", "-G", cmake__g],
+            cmake_cmd_list,
             cwd=os.path.join(current_dir_path, path),
             capture_output=True,
             text=True,
