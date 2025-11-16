@@ -53,10 +53,10 @@ set_target_properties(
 # Custom target to run tests and save results
 add_custom_target(
     run
-    COMMAND $<TARGET_FILE:${PROJECT_NAME}_cpp98> > ${CMAKE_CURRENT_BINARY_DIR}/test_results.txt 2>&1
-    COMMAND $<TARGET_FILE:${PROJECT_NAME}_cpp11> >> ${CMAKE_CURRENT_BINARY_DIR}/test_results.txt 2>&1
+    COMMAND $<TARGET_FILE:${PROJECT_NAME}_cpp98> > ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}_results.txt 2>&1
+    COMMAND $<TARGET_FILE:${PROJECT_NAME}_cpp11> >> ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}_results.txt 2>&1
     DEPENDS "${PROJECT_NAME}_cpp98" "${PROJECT_NAME}_cpp11"
-    COMMENT "Running tests and saving results to < build/test_results.txt > ..."
+    COMMENT "Running tests and saving results to < build/${PROJECT_NAME}_results.txt > ..."
 )
 
 # if use MSVC, use /utf-8, use standard __cplusplus
