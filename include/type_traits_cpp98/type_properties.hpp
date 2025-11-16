@@ -131,7 +131,6 @@ namespace TYPE_TRAITS_CPP98_NAMESPACE
   template <typename T, bool not_void>
   struct __is_default_constructible_helper
   {
-    static T*           t;
     typedef char        yes[1];
     typedef char        no[2];
 
@@ -143,10 +142,6 @@ namespace TYPE_TRAITS_CPP98_NAMESPACE
 
     static const bool value = sizeof(check<T>(0)) == sizeof(yes);
   };
-
-  // Avoid potential compilation or linking errors
-  template <typename T, bool not_void>
-  T* __is_default_constructible_helper<T, not_void>::t;
 
   // void : false
   template <typename T>
