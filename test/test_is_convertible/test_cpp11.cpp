@@ -109,8 +109,6 @@ int main() {
     std::cout << "*********************************************************\n" << std::endl;
     std::cout << "======== END ========\n\n\n\n" << std::endl;
 
-    std::cout << __cplusplus << std::endl;
-
     fflush(stdout);
 
     return 0;

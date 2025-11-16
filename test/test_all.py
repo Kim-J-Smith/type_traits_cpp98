@@ -3,6 +3,9 @@ import subprocess
 import glob
 import shutil
 
+# CMake -G 
+cmake__g = 'Ninja' # or can be 'Visual Studio 17 2022', 'Unix Makefiles', 'MinGW Makefiles'
+
 # file path
 current_file_path = os.path.abspath(__file__)
 current_dir_path = os.path.dirname(current_file_path)
@@ -16,30 +19,40 @@ if __name__ == "__main__":
     if not os.path.isdir(target_dir):
         os.mkdir(target_dir)
 
-    for path in sub_test_list:
+    for index, path in enumerate(sub_test_list):
+        print(f"[{index+1}/{len(sub_test_list)}]")
         build_result = subprocess.run(
-            "cmake -B build",
+            ["cmake", "-B", "build", "-G", cmake__g],
             cwd=os.path.join(current_dir_path, path),
             capture_output=True,
             text=True,
+            encoding='utf-8',
             check=True
         )
 
         if build_result.returncode != 0:
             print(f"Something wrong when use 'cmake -B build' in {os.path.join(current_dir_path, path)}")
+            print(f'cmake : {build_result.stderr}')
             break
+        else:
+            print("> The task of generating and compiling the script has been completed")
 
         build_result = subprocess.run(
             "cmake --build build --target run",
             cwd=os.path.join(current_dir_path, path),
             capture_output=True,
             text=True,
-            check=True
+            encoding='utf-8',
+            check=True,
+            shell=True
         )
 
         if build_result.returncode != 0:
             print(f"Something wrong when use 'cmake --build build --target run' in {os.path.join(current_dir_path, path)}")
+            print(f'cmake : {build_result.stderr}')
             break
+        else:
+            print("> The build task has been completed")
 
         ## Finish build and try to move
         source_dir = os.path.join(current_dir_path, path, 'build')
@@ -54,5 +67,5 @@ if __name__ == "__main__":
                 shutil.move(file_path, target_path)
 
         shutil.rmtree(source_dir)
-        print(f"Finish build and test {path}")
+        print(f"-- Finish build and test {path}")
 
