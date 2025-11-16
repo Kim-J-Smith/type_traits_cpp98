@@ -1,0 +1,6 @@
+*.exe
+.vscode/
+*build*
+*CMakeCache.txt*
+*CMakeFiles*
+*test_result.txt
