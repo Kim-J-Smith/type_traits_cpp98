@@ -42,6 +42,17 @@
 #ifndef TYPE_TRAITS_CPP98_HPP__
 #define TYPE_TRAITS_CPP98_HPP__
 
+# if defined(__GNUC__) && !defined(__clang__)
+ #pragma GCC diagnostic push
+ #pragma GCC diagnostic ignored "-Wpragmas"
+# elif defined(__clang__)
+ #pragma clang diagnostic push
+ #pragma clang diagnostic ignored "-Wkeyword-compat"
+# elif defined(_MSC_VER)
+ #pragma warning(push)
+ #pragma warning(disable: 4482)
+# endif
+
 // config file
 #include "type_traits_cpp98/_config.hpp"
 
@@ -60,6 +71,12 @@
 // Type relationships
 #include "type_traits_cpp98/type_relationships.hpp"
 
-
+# if defined(__GNUC__) && !defined(__clang__)
+ #pragma GCC diagnostic pop
+# elif defined(__clang__)
+ #pragma clang diagnostic pop
+# elif defined(_MSC_VER)
+ #pragma warning(pop)
+# endif
 
 #endif // TYPE_TRAITS_CPP98_HPP__

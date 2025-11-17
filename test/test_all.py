@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 cmake__g = '' # can be 'Visual Studio 17 2022', 'Unix Makefiles', 'MinGW Makefiles', 'Ninja'
 
 # CMake -DCMAKE_CXX_COMPILER
-cmake__dcmake_cxx_compiler = '' #
+cmake__dcmake_cxx_compiler = 'clang++' # 'g++', 'clang++', 'cl'
 
 # file path
 current_file_path = os.path.abspath(__file__)
@@ -20,6 +20,7 @@ sub_test_list = [
     "test_is_convertible", 
     "test_is_default_constructible",
     "test_primary_type_categories",
+    "test_is_composite_type_categories",
 ]
 
 def get_all_of_the_test_results():
@@ -36,6 +37,10 @@ def get_all_of_the_test_results():
             cmake_cmd_list = ["cmake", "-B", "build", "-G", cmake__g]
         else:
             cmake_cmd_list = ["cmake", "-B", "build"]
+
+        if cmake__dcmake_cxx_compiler != '':
+            cmake_cmd_list.append('-DCMAKE_CXX_COMPILER=' + cmake__dcmake_cxx_compiler)
+
         build_result = subprocess.run(
             cmake_cmd_list,
             cwd=os.path.join(current_dir_path, path),
@@ -136,6 +141,7 @@ def analyze_results_and_generate_graph():
         plt.ylabel('Error in quantitate')
         plt.title('A comparison of the number of errors between C++98 and C++11 standards')
         plt.xticks(x, test_names, rotation=30)  # Rotate the labels to avoid overlapping
+        plt.legend()
         plt.tight_layout()  # Automatically adjust the layout
 
         graph_path = os.path.join(target_dir, "error_comparison.png")

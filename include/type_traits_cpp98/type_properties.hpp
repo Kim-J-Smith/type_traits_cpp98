@@ -131,6 +131,13 @@ namespace TYPE_TRAITS_CPP98_NAMESPACE
 
 
   // __is_default_constructible_helper
+#if defined(__clang__)
+  template <typename T, bool not_void>
+  struct __is_default_constructible_helper
+  : public kim::bool_constant<
+    is_scalar<T>::value
+  >::type { };
+#else
   template <typename T, bool not_void>
   struct __is_default_constructible_helper
   {
@@ -145,6 +152,7 @@ namespace TYPE_TRAITS_CPP98_NAMESPACE
 
     static const bool value = sizeof(check<T>(0)) == sizeof(yes);
   };
+#endif
 
   // void : false
   template <typename T>
