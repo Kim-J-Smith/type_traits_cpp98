@@ -7,6 +7,8 @@
  * 
  * @include     "_config.hpp"
  *              "helper_classes.hpp"
+ *              "composite_type_categories.hpp"
+ *              "type_relationships.hpp"
  * 
  * @note
  *              template<class T> struct is_void;
@@ -17,19 +19,10 @@
  *              template<class T> struct is_lvalue_reference;
  *              template<class T> struct is_member_object_pointer;
  *              template<class T> struct is_member_function_pointer;
- *              template<class T> struct is_enum; ( @b need-compiler )
+ *              template<class T> struct is_enum; ( @b need-compiler ) ( @b compromise )
  *              template<class T> struct is_union; ( @b need-compiler )
  *              template<class T> struct is_class; ( @b need-compiler ) ( @b compromise )
  *              template<class T> struct is_function;
- * 
- *              (undocumented)
- *              template<class T> struct __is_null_pointer (always false in C++98)
- * 
- *              (undocumented)
- *              template<class T> struct __is_rvalue_reference (always false in C++98)
- * 
- *              (undocumented)
- *              template<class T> struct __add_reference; (add & in C++98, keep && in C++11)
  * 
  *              (undocumented)
  *              struct *_helper (All these end with `_helper` is for private use only.)
@@ -41,6 +34,9 @@
 #define TYPE_TRAITS_CPP98_PRIMARY_TYPE_CATEGORIES_HPP__
 # include "type_traits_cpp98/_config.hpp"
 # include "type_traits_cpp98/helper_classes.hpp"
+# include "type_traits_cpp98/_undocumented_traits.hpp"
+# include "type_traits_cpp98/composite_type_categories.hpp"
+# include "type_traits_cpp98/type_relationships.hpp"
 
 namespace TYPE_TRAITS_CPP98_NAMESPACE
 {
@@ -274,9 +270,22 @@ namespace TYPE_TRAITS_CPP98_NAMESPACE
   struct is_enum : public bool_constant<__is_enum(T)>::type
   { };
 # else
+
+  struct __int_convertible_struct {
+    __int_convertible_struct(int);
+  };
+
   template <typename T>
-  struct is_enum : public false_type
-  { };
+  struct is_enum
+  : public kim::bool_constant<
+    !(__is_class_or_union<T>::value
+      || is_arithmetic<T>::value
+      || is_array<T>::value
+      || is_reference<T>::value)
+    && is_convertible<
+      typename kim::__add_reference<T>::type, __int_convertible_struct
+    >::value
+  >::type { };
 # endif
 
   /// is_union
@@ -296,26 +305,11 @@ namespace TYPE_TRAITS_CPP98_NAMESPACE
   struct is_class : public bool_constant<__is_class(T)>::type
   { };
 # else
-  template <typename T>
-  struct __is_class_helper
-  {
-    typedef char        yes[1];
-    typedef char        no[2];
-
-    template <typename U>
-    static yes& check(void (U::*) (void));
-
-    template <typename U>
-    static no& check(...);
-
-    TYPE_TRAITS_CPP98_CONSTEXPRV
-    static bool value = sizeof(check<T>(0)) == sizeof(yes);
-  };
 
   template <typename T>
   struct is_class
   : public bool_constant<
-    __is_class_helper<T>::value && !is_union<T>::value
+    __is_class_or_union<T>::value && !is_union<T>::value
   >::type { };
 # endif
 
@@ -415,75 +409,6 @@ namespace TYPE_TRAITS_CPP98_NAMESPACE
   : public __is_member_function_pointer_helper<typename __remove_cv<T>::type>::type
   { };
 
-/**
- * @cond undocumented
- * @{
- */
-
-  // __is_null_pointer
-  template <typename T>
-  struct __is_null_pointer : public false_type {};
-
-#if __cplusplus >= 201103L
-  template <>
-  struct __is_null_pointer<std::nullptr_t>
-  : public true_type { };
-
-  template <>
-  struct __is_null_pointer<const std::nullptr_t>
-  : public true_type { };
-
-  template <>
-  struct __is_null_pointer<volatile std::nullptr_t>
-  : public true_type { };
-
-  template <>
-  struct __is_null_pointer<const volatile std::nullptr_t>
-  : public true_type { };
-
-#endif // __cplusplus >= 201103L
-
-  // __is_rvalue_reference
-  template <typename T>
-  struct __is_rvalue_reference
-  : public false_type { };
-
-#if __cplusplus >= 201103L
-  template <typename T>
-  struct __is_rvalue_reference<T&&>
-  : public true_type { };
-#endif // __cplusplus >= 201103L
-
-  // __add_reference_helper
-  template <typename T, bool not_void>
-  struct __add_reference_helper
-  { typedef T type; };
-
-  template <typename T>
-  struct __add_reference_helper<T, true>
-  { typedef T& type; };
-
-  template <typename T>
-  struct __add_reference_helper<T&, true>
-  { typedef T& type; };
-
-#if __cplusplus >= 201103L
-  template <typename T>
-  struct __add_reference_helper<T&&, true>
-  { typedef T&& type; };
-#endif // __cplusplus >= 201103L
-
-  // __add_reference
-  template <typename T>
-  struct __add_reference
-  {
-    typedef typename __add_reference_helper<T, !is_void<T>::value>::type type;
-  };
-
-/**
- * @}
- * @endcond
- */
 
 }
 

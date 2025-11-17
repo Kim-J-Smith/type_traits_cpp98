@@ -24,6 +24,7 @@
 #define TYPE_TRAITS_CPP98_COMPOSITE_TYPE_CATEGORIES_HPP__
 # include "type_traits_cpp98/_config.hpp"
 # include "type_traits_cpp98/helper_classes.hpp"
+# include "type_traits_cpp98/_undocumented_traits.hpp"
 
 namespace TYPE_TRAITS_CPP98_NAMESPACE
 {

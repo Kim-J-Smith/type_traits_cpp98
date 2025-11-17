@@ -7,6 +7,9 @@ import matplotlib.pyplot as plt
 # CMake -G 
 cmake__g = '' # can be 'Visual Studio 17 2022', 'Unix Makefiles', 'MinGW Makefiles', 'Ninja'
 
+# CMake -DCMAKE_CXX_COMPILER
+cmake__dcmake_cxx_compiler = '' #
+
 # file path
 current_file_path = os.path.abspath(__file__)
 current_dir_path = os.path.dirname(current_file_path)
