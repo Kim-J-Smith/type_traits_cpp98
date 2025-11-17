@@ -9,7 +9,7 @@
  * 
  * @note
  *              template<class T, T val> struct integral_constant;
- *              template<bool val> struct bool_constant;
+ *              template<bool val> struct bool_constant; ( @b compromise )
  * 
  *              type - `true_type`
  *              type - `false_type`

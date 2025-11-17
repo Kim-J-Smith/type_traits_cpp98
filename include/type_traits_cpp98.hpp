@@ -34,6 +34,9 @@
  *              some type traits detect properties that are not supported 
  *              by C++98 (such as rvalue references, nullptr), and this project may 
  *              not provide the standard-required traits.
+ * 
+ *              MSVC: remember to use `/Zc:__cplusplus`.
+ * 
  */
 
 #ifndef TYPE_TRAITS_CPP98_HPP__

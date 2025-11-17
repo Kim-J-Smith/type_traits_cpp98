@@ -12,14 +12,16 @@
  * @note
  *              template<class T> struct is_const;
  *              template<class T> struct is_volatile;
- *              template<class T> struct is_trivial; // need compiler
- *              template<class T> struct is_trivially_copyable; // need compiler
- *              template<class T> struct is_standard_layout; // need compiler
- *              template<class T> struct is_empty; // need <is_class>
- *              template<class T> struct is_polymorphic; // need <is_class>
+ *              template<class T> struct is_trivial; ( @b need-compiler )
+ *              template<class T> struct is_trivially_copyable; ( @b need-compiler )
+ *              template<class T> struct is_standard_layout; ( @b need-compiler )
+ *              template<class T> struct is_empty; ( @b need-compiler ) ( @b compromise )
+ *              template<class T> struct is_polymorphic;
  *              template<class T> struct is_abstract;
  *              template<class T> struct is_final;
  *              template<class T> struct is_aggregate;
+ * 
+ *              template<class T> struct is_default_constructible; ( @b compromise )
  * 
  *              <https://en.cppreference.com/w/cpp/header/type_traits.html#Type_properties>
  */

@@ -21,7 +21,7 @@ int error_num = 0;
                   << "std: " << std::boolalpha << right_answer << ", " \
                   << "kim: " << kim_res; \
         if (right_answer != kim_res) {std::cerr << " ERROR!" << std::endl; error_num++;} \
-        std::cout << "\n"; \
+        else {std::cout << std::endl;} \
     } while(0)
 
 int main() {
@@ -99,7 +99,9 @@ int main() {
         std::cout << "TEST FAIL! " << error_num << " error" << std::endl;
     }
     std::cout << "*********************************************************\n" << std::endl;
-    std::cout << "======== END ========\n\n\n\n" << std::endl;
+    std::cout << "======== END ========\n\n" << std::endl;
+
+    std::cout << "test_cpp98_error_number: " << error_num << std::endl;
 
     fflush(stdout);
 

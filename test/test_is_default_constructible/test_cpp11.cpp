@@ -127,6 +127,10 @@ int main() {
         std::cout << "TEST FAIL! " << error_num << " errors" << std::endl;
     }
     std::cout << "*********************************************************\n" << std::endl;
+    std::cout << "======== END ========\n\n" << std::endl;
+
+    std::cout << "test_cpp11_error_number: " << error_num << std::endl;
+
 
     fflush(stdout);
     return 0;
