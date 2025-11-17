@@ -9,6 +9,9 @@ struct Derived : Base {}; // Inheritance relationship (Derived inherits from Bas
 struct ConvertibleToInt { operator int() const { return 0; } }; // Conversion operator (converts to int)
 struct ConvertibleToBase { operator Base() const { return Base(); } }; // Conversion operator (converts to Base)
 struct ExplicitCtor { explicit ExplicitCtor(int) {} }; // Explicit constructor (implicit conversion not allowed)
+struct NoDefault { NoDefault(int) {} operator int() const { return 0; } };
+struct PrivConstruct { private: PrivConstruct() {} public: operator int() const { return 0; } };
+struct VirtualStruct { virtual void do_something() {} };
 
 int error_num = 0;
 
@@ -88,6 +91,9 @@ int main() {
 
     std::cout << "\nSpecial Case" << std::endl;
     TEST_CONVERT(int(*)[], int(**)[], false);    // Pointer to array of int to pointer to pointer to array of int (not allowed)
+    TEST_CONVERT(NoDefault, int, true);         // check NoDefault
+    TEST_CONVERT(PrivConstruct, int, true);
+    TEST_CONVERT(VirtualStruct, int, false);
 
     std::cout << "\n\n" << std::endl;
 
