@@ -17,9 +17,9 @@
  *              template<class T> struct is_lvalue_reference;
  *              template<class T> struct is_member_object_pointer;
  *              template<class T> struct is_member_function_pointer;
- *              template<class T> struct is_enum; // need compiler
- *              template<class T> struct is_union; // need compiler
- *              template<class T> struct is_class; // need compiler
+ *              template<class T> struct is_enum; ( @b need-compiler )
+ *              template<class T> struct is_union; ( @b need-compiler )
+ *              template<class T> struct is_class; ( @b need-compiler ) ( @b compromise )
  *              template<class T> struct is_function;
  * 
  *              (undocumented)
@@ -397,7 +397,7 @@ namespace TYPE_TRAITS_CPP98_NAMESPACE
   /// is_member_object_pointer
   template <typename T>
   struct is_member_object_pointer
-  : public __is_member_object_pointer_helper<typename __remove_cv<T>::value>::type
+  : public __is_member_object_pointer_helper<typename __remove_cv<T>::type>::type
   { };
 
   // __is_member_function_pointer_helper
