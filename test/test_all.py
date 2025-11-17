@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 cmake__g = '' # can be 'Visual Studio 17 2022', 'Unix Makefiles', 'MinGW Makefiles', 'Ninja'
 
 # CMake -DCMAKE_CXX_COMPILER
-cmake__dcmake_cxx_compiler = 'clang++' # 'g++', 'clang++', 'cl'
+cmake__dcmake_cxx_compiler = '' # 'g++', 'clang++', 'cl'
 
 # file path
 current_file_path = os.path.abspath(__file__)
@@ -29,6 +29,7 @@ def get_all_of_the_test_results():
         os.mkdir(target_dir)
 
     for index, path in enumerate(sub_test_list):
+        source_dir = os.path.join(current_dir_path, path, 'build')
 
         print(f"[{index+1}/{len(sub_test_list)}]")
 
@@ -52,6 +53,8 @@ def get_all_of_the_test_results():
         if build_result.returncode != 0:
             print(f"!!! Something wrong when use 'cmake -B build' in {os.path.join(current_dir_path, path)}")
             print(f'cmake : {build_result.stderr}\n{build_result.stdout}')
+            if os.path.isdir(source_dir):
+                shutil.rmtree(source_dir)
             exit(1)
         else:
             print("> The task of generating and compiling the script has been completed")
@@ -68,12 +71,13 @@ def get_all_of_the_test_results():
         if build_result.returncode != 0:
             print(f"Something wrong when use 'cmake --build build --target run' in {os.path.join(current_dir_path, path)}")
             print(f'cmake : {build_result.stderr}\n{build_result.stdout}')
+            if os.path.isdir(source_dir):
+                shutil.rmtree(source_dir)
             exit(1)
         else:
             print("> The build task has been completed")
 
         ## Finish build and try to move
-        source_dir = os.path.join(current_dir_path, path, 'build')
 
         source_files = glob.glob(os.path.join(source_dir, "*_results.txt"))
 
